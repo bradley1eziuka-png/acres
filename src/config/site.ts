@@ -158,7 +158,6 @@ export const site = {
     secondaryCTA: "Call (906) 241-1191",
   },
 
-
   // ---- Social (empty = hidden). None provided yet. ----
   social: [] as SocialLink[],
 

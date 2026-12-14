@@ -8,6 +8,11 @@
 import { defineConfig } from "@leadconnector/vite-tanstack-config";
 
 export default defineConfig({
+  // Nitro only runs in this config when opted in (outside the Vibe sandbox it is skipped),
+  // so a plain `vite build` emits dist/client + dist/server with no deployable output for
+  // Vercel (-> NOT_FOUND). On Vercel (VERCEL=1) build with the Vercel preset, which writes
+  // .vercel/output (static assets + SSR function). Local builds are unchanged.
+  ...(process.env["VERCEL"] ? { nitro: { preset: "vercel" } } : {}),
   // Browser errors stay in the trusted parent-frame console-log flow;
   // do not expose the bridge collector on the public sandbox tunnel.
   devServerBridge: { errorCollector: false },
