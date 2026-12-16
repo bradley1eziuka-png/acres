@@ -12,10 +12,11 @@ export function Hero() {
   return (
     <section className="relative flex min-h-screen items-center overflow-hidden bg-primary">
       <img
-        src={site.heroImage}
-        alt={site.heroImageAlt}
-        width={site.heroImageWidth}
-        height={site.heroImageHeight}
+        src={site.homeHeroImage}
+        alt={site.homeHeroImageAlt}
+        width={site.homeHeroImageWidth}
+        height={site.homeHeroImageHeight}
+        style={{ objectPosition: site.homeHeroImagePosition }}
         loading="eager"
         fetchPriority="high"
         decoding="async"

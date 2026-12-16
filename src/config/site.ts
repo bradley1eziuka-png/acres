@@ -126,6 +126,12 @@ export const site = {
   heroImageAlt: "Bright, welcoming living room with warm wood beams and natural light",
   heroImageWidth: 1376,
   heroImageHeight: 768,
+  // Homepage hero only: an authentic 40 Acres project photo (cedar raised garden bed).
+  homeHeroImage: "/images/projects/raised-garden-bed-side.webp",
+  homeHeroImageAlt: "Cedar raised garden bed built by 40 Acres Handyman Services",
+  homeHeroImageWidth: 510,
+  homeHeroImageHeight: 510,
+  homeHeroImagePosition: "60% 45%",
   // Authentic client photo (680x510, exactly 4:3).
   aboutImage: photo("outdoor-storage-shed.webp"),
   aboutImageAlt:
