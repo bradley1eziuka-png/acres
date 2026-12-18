@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { site } from "@/config/site";
-import { localBusinessJsonLd, faqJsonLd } from "@/lib/seo";
+import { localBusinessJsonLd, faqJsonLd, canonicalLinks, ogUrlMeta } from "@/lib/seo";
 import { Navbar } from "@/components/brand/navbar";
 import { Footer } from "@/components/brand/footer";
 import { MobileActionBar } from "@/components/brand/mobile-action-bar";
@@ -19,7 +19,9 @@ import {
 
 export const Route = createFileRoute("/")({
   head: () => ({
+    links: canonicalLinks("/"),
     meta: [
+      ...ogUrlMeta("/"),
       { title: site.homeTitle },
       { name: "description", content: site.homeDescription },
       { property: "og:title", content: site.homeTitle },

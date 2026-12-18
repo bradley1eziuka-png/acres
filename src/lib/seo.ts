@@ -1,8 +1,14 @@
 import { site } from "@/config/site";
 
-// No production domain exists yet: absolute URLs are only emitted once site.url is set.
+// Absolute URLs are only emitted when site.url is set (production domain).
 const base = () => site.url.replace(/\/$/, "");
 const abs = (path: string) => (site.url ? `${base()}${path}` : undefined);
+
+// Self-referencing canonical + og:url for an indexable page (path like "/about"; "/" for home).
+export const canonicalLinks = (path: string) =>
+  site.url ? [{ rel: "canonical" as const, href: `${base()}${path === "/" ? "/" : path}` }] : [];
+export const ogUrlMeta = (path: string) =>
+  site.url ? [{ property: "og:url", content: `${base()}${path === "/" ? "/" : path}` }] : [];
 
 const areaServed = () => site.serviceAreas.map((a) => ({ "@type": "City", name: a.name }));
 

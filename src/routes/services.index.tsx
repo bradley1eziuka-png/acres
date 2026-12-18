@@ -1,13 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Check } from "lucide-react";
 import { site } from "@/config/site";
-import { localBusinessJsonLd } from "@/lib/seo";
+import { localBusinessJsonLd, canonicalLinks, ogUrlMeta } from "@/lib/seo";
 import { PageShell, PageHero } from "@/components/brand/page-shell";
 import { SectionLabel } from "@/components/brand/section";
 
 export const Route = createFileRoute("/services/")({
   head: () => ({
+    links: canonicalLinks("/services"),
     meta: [
+      ...ogUrlMeta("/services"),
       { title: `Handyman, Carpentry & Remodeling Services | ${site.shortName}` },
       {
         name: "description",

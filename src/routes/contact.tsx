@@ -1,14 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Phone, Mail, MapPin, Clock } from "lucide-react";
 import { site } from "@/config/site";
-import { localBusinessJsonLd } from "@/lib/seo";
+import { localBusinessJsonLd, canonicalLinks, ogUrlMeta } from "@/lib/seo";
 import { PageShell, PageHero } from "@/components/brand/page-shell";
 import { EstimateForm } from "@/components/brand/estimate-form";
 import { SectionLabel } from "@/components/brand/section";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
+    links: canonicalLinks("/contact"),
     meta: [
+      ...ogUrlMeta("/contact"),
       { title: `Request an Estimate in ${site.city}, ${site.state} | ${site.shortName}` },
       {
         name: "description",

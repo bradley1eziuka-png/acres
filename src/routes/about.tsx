@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Check } from "lucide-react";
 import { site } from "@/config/site";
-import { localBusinessJsonLd } from "@/lib/seo";
+import { localBusinessJsonLd, canonicalLinks, ogUrlMeta } from "@/lib/seo";
 import { PageShell, PageHero } from "@/components/brand/page-shell";
 import { SectionLabel } from "@/components/brand/section";
 
@@ -10,7 +10,9 @@ const aboutDescription = `Meet Robert Pearson, veteran owner of ${site.businessN
 
 export const Route = createFileRoute("/about")({
   head: () => ({
+    links: canonicalLinks("/about"),
     meta: [
+      ...ogUrlMeta("/about"),
       { title: aboutTitle },
       { name: "description", content: aboutDescription },
       { property: "og:title", content: aboutTitle },

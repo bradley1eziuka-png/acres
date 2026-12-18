@@ -1,11 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { site } from "@/config/site";
-import { localBusinessJsonLd } from "@/lib/seo";
+import { localBusinessJsonLd, canonicalLinks, ogUrlMeta } from "@/lib/seo";
 import { PageShell, PageHero } from "@/components/brand/page-shell";
 
 export const Route = createFileRoute("/work")({
   head: () => ({
+    links: canonicalLinks("/work"),
     meta: [
+      ...ogUrlMeta("/work"),
       { title: `Our Work | Carpentry & Woodworking Projects | ${site.shortName}` },
       {
         name: "description",

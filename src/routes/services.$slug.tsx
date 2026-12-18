@@ -1,7 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowRight, Check, Phone, ArrowLeft } from "lucide-react";
 import { site } from "@/config/site";
-import { serviceJsonLd, faqJsonLd } from "@/lib/seo";
+import { serviceJsonLd, faqJsonLd, canonicalLinks, ogUrlMeta } from "@/lib/seo";
 import { PageShell } from "@/components/brand/page-shell";
 import { FaqAccordion } from "@/components/brand/faq-accordion";
 import { SectionLabel } from "@/components/brand/section";
@@ -16,7 +16,9 @@ export const Route = createFileRoute("/services/$slug")({
     const description = service?.metaDescription ?? site.description;
     const slug = service?.slug ?? params.slug;
     return {
+      links: canonicalLinks(`/services/${slug}`),
       meta: [
+        ...ogUrlMeta(`/services/${slug}`),
         { title: `${name} | ${site.shortName}` },
         { name: "description", content: description },
         { property: "og:title", content: `${name} | ${site.shortName}` },
@@ -81,14 +83,34 @@ function ServiceDetailPage() {
       <section className="bg-background py-16 lg:py-24">
         <div className="mx-auto max-w-[1280px] px-5 lg:px-8">
           <div className="grid gap-12 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
-            <div className="overflow-hidden rounded-xl shadow-lg">
-              <img
-                src={service.image}
-                alt={service.imageAlt}
-                loading="lazy"
-                style={{ objectPosition: service.imagePosition }}
-                className="aspect-[4/3] w-full object-cover"
-              />
+            <div className="space-y-6">
+              <div className="overflow-hidden rounded-xl shadow-lg">
+                <img
+                  src={service.image}
+                  alt={service.imageAlt}
+                  loading="lazy"
+                  style={{ objectPosition: service.imagePosition }}
+                  className="aspect-[4/3] w-full object-cover"
+                />
+              </div>
+              {service.supportingImage && (
+                <figure className="overflow-hidden rounded-xl border border-border bg-card shadow-sm">
+                  <img
+                    src={service.supportingImage.src}
+                    alt={service.supportingImage.alt}
+                    loading="lazy"
+                    className="aspect-[4/3] w-full object-cover"
+                  />
+                  <figcaption className="p-5">
+                    <h3 className="text-base font-bold text-foreground">
+                      {service.supportingImage.title}
+                    </h3>
+                    <p className="mt-1 text-sm text-muted-foreground">
+                      {service.supportingImage.text}
+                    </p>
+                  </figcaption>
+                </figure>
+              )}
             </div>
             <div>
               <SectionLabel>{site.businessName}</SectionLabel>

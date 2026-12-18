@@ -20,6 +20,8 @@ export type ServiceItem = {
   commonProjects: string[];
   benefits: string[];
   faqs: ServiceFaq[];
+  /** Optional authentic photo + note shown under the main image on the service page. */
+  supportingImage?: ServiceSupportingImage;
 };
 export type ReviewItem = {
   name: string;
@@ -29,6 +31,7 @@ export type ReviewItem = {
   date?: string;
 };
 export type ProjectImage = { src: string; alt: string };
+export type ServiceSupportingImage = { src: string; alt: string; title: string; text: string };
 export type ProjectItem = {
   title: string;
   caption: string;
@@ -112,12 +115,12 @@ export const site = {
   ] as HoursItem[],
 
   // ---- Web ----
-  // No production domain has been purchased. Leave empty until launch; SEO
-  // helpers, robots.txt and the sitemap all handle the empty value.
-  url: "" as string,
-  // No form endpoint has been provided. While empty, the form validates but does
-  // NOT submit and never shows a success message (see estimate-form.tsx).
-  estimateFormEndpoint: "" as string,
+  // Production origin (canonical host). Vercel redirects the apex 40acreshandyman.com to
+  // www, so the canonical origin is www. SEO helpers, robots.txt and the sitemap use it.
+  url: "https://www.40acreshandyman.com" as string,
+  // Single Formspree endpoint shared by every estimate/contact form (see estimate-form.tsx).
+  // If emptied, the form never fakes success; it directs visitors to phone/email.
+  estimateFormEndpoint: "https://formspree.io/f/xpprjdwb" as string,
 
   // ---- Imagery (centralized, easy to replace) ----
   // Hero / CTA images are ILLUSTRATIVE template imagery (not 40 Acres projects):
@@ -271,6 +274,14 @@ export const site = {
         },
       ],
     },
+    {
+      title: "Sawmill & Woodworking",
+      caption:
+        "A look at Robert's sawmill equipment, reflecting his hands-on approach to woodworking and craftsmanship.",
+      afterImage: photo("robert-pearson-sawmill.webp"),
+      alt: "Portable sawmill with a long aluminum track on a snowy field, with a pine log resting on supports beside it",
+      position: "center",
+    },
   ] as ProjectItem[],
 
   // ---- Reviews (leave empty until VERIFIED customer reviews exist) ----
@@ -349,6 +360,12 @@ export const site = {
         "Projects built around your needs",
         "Workmanship Robert stands behind",
       ],
+      supportingImage: {
+        src: photo("robert-pearson-sawmill.webp"),
+        alt: "Portable sawmill with a long aluminum track on a snowy field, with a pine log resting on supports beside it",
+        title: "Hands-on woodworking",
+        text: "Robert takes pride in hands-on woodworking and quality craftsmanship, bringing practical experience and attention to detail to custom carpentry, furniture, cabinetry and outdoor projects. Shown: his sawmill.",
+      },
       faqs: [
         {
           question: "Can you build something to my specifications?",

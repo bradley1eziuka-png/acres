@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -23,6 +23,7 @@ type Status = "idle" | "submitting" | "success" | "error";
 export function EstimateForm({ compact = false }: { compact?: boolean }) {
   const [status, setStatus] = useState<Status>("idle");
   const endpoint = site.estimateFormEndpoint;
+  const honeypot = useRef<HTMLInputElement>(null);
 
   const {
     register,
@@ -35,6 +36,7 @@ export function EstimateForm({ compact = false }: { compact?: boolean }) {
   });
 
   const onSubmit = async (values: FormValues) => {
+    if (status === "submitting") return; // prevent duplicate submissions
     if (!endpoint) {
       // No submission endpoint is configured: never fake a success. Send people to phone/email.
       toast.error("We couldn't send your request online", {
@@ -50,13 +52,21 @@ export function EstimateForm({ compact = false }: { compact?: boolean }) {
           Accept: "application/json",
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(values),
+        body: JSON.stringify({
+          ...values,
+          _subject: "New Website Inquiry — 40 Acres Handyman Services",
+          form_source:
+            window.location.pathname === "/" ? "Homepage hero form" : "Contact page form",
+          source_page: window.location.href,
+          _gotcha: honeypot.current?.value ?? "",
+        }),
       });
+      // Only Formspree's confirmed success (2xx) counts as delivered.
       if (!res.ok) throw new Error("Request failed");
       setStatus("success");
       reset();
       toast.success("Estimate request received", {
-        description: "We'll be in touch shortly to discuss your project.",
+        description: "Thank you. Robert will be in touch shortly to discuss your project.",
       });
     } catch {
       setStatus("error");
@@ -74,7 +84,7 @@ export function EstimateForm({ compact = false }: { compact?: boolean }) {
         </span>
         <h3 className="text-xl font-bold text-foreground">Request received</h3>
         <p className="text-sm text-muted-foreground">
-          Thanks — we'll reach out shortly to discuss your project.
+          Thank you for reaching out. Robert will be in touch shortly to discuss your project.
         </p>
         <BrandButton variant="outlineLight" size="sm" onClick={() => setStatus("idle")}>
           Send another request
@@ -90,7 +100,7 @@ export function EstimateForm({ compact = false }: { compact?: boolean }) {
     <form
       onSubmit={handleSubmit(onSubmit)}
       noValidate
-      className={`rounded-xl bg-card p-6 shadow-xl ring-1 ring-border ${compact ? "" : ""}`}
+      className="relative rounded-xl bg-card p-6 shadow-xl ring-1 ring-border"
     >
       <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-accent">
         Request an Estimate
@@ -150,6 +160,27 @@ export function EstimateForm({ compact = false }: { compact?: boolean }) {
           />
         </Field>
       </div>
+
+      {/* Spam honeypot (Formspree _gotcha): hidden from people and assistive tech. */}
+      <input
+        ref={honeypot}
+        type="text"
+        name="_gotcha"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="absolute -left-[9999px] h-0 w-0 opacity-0"
+      />
+
+      {status === "error" && (
+        <p
+          role="alert"
+          className="mt-4 rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive"
+        >
+          We couldn't send your request. Your details are still here. Please try again, or call{" "}
+          {site.phone}.
+        </p>
+      )}
 
       <BrandButton
         type="submit"
