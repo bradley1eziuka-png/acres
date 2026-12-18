@@ -3,6 +3,7 @@ import { site } from "@/config/site";
 import { localBusinessJsonLd, breadcrumbJsonLd, canonicalLinks, ogUrlMeta } from "@/lib/seo";
 import { PageShell, PageHero, CtaBand } from "@/components/brand/page-shell";
 import { RichText } from "@/components/brand/rich-text";
+import { Reveal } from "@/components/brand/reveal";
 
 export const Route = createFileRoute("/work")({
   head: () => ({
@@ -46,7 +47,7 @@ function WorkPage() {
       />
       <section className="bg-background py-20 lg:py-28">
         <div className="mx-auto max-w-[1280px] px-5 lg:px-8">
-          <div className="mb-12 max-w-3xl">
+          <Reveal className="mb-12 max-w-3xl">
             <p className="text-muted-foreground sm:text-lg">
               <RichText text="This gallery shows examples of Robert Pearson's hands-on work in [carpentry and woodworking](/services/carpentry-woodworking) and [custom furniture and cabinetry](/services/custom-furniture-cabinetry), including outdoor woodworking such as raised garden beds and planters." />
             </p>
@@ -54,10 +55,11 @@ function WorkPage() {
               Every project is different. The photos are examples of his craftsmanship, so contact
               Robert to talk about what you would like built, repaired or improved.
             </p>
-          </div>
+          </Reveal>
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {site.projects.map((p, i) => (
-              <figure
+              <Reveal
+                as="figure"
                 key={i}
                 className="flex flex-col overflow-hidden rounded-xl border border-border bg-card shadow-sm"
               >
@@ -91,7 +93,7 @@ function WorkPage() {
                   <p className="mt-1 text-sm text-muted-foreground">{p.caption}</p>
                   {p.serviceSlug && <ProjectServiceLink slug={p.serviceSlug} />}
                 </figcaption>
-              </figure>
+              </Reveal>
             ))}
           </div>
         </div>

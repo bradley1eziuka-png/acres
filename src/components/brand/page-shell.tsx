@@ -4,6 +4,7 @@ import { Navbar } from "@/components/brand/navbar";
 import { Footer } from "@/components/brand/footer";
 import { MobileActionBar } from "@/components/brand/mobile-action-bar";
 import { site } from "@/config/site";
+import { Reveal } from "@/components/brand/reveal";
 
 export function PageShell({ children }: { children: React.ReactNode }) {
   return (
@@ -81,7 +82,7 @@ export function PageHero({
 export function CtaBand() {
   return (
     <section className="bg-secondary">
-      <div className="mx-auto flex max-w-[1280px] flex-col items-center gap-5 px-5 py-12 text-center lg:px-8 lg:flex-row lg:justify-between lg:py-14 lg:text-left">
+      <Reveal className="mx-auto flex max-w-[1280px] flex-col items-center gap-5 px-5 py-12 text-center lg:px-8 lg:flex-row lg:justify-between lg:py-14 lg:text-left">
         <div>
           <h2 className="text-2xl font-bold text-foreground sm:text-3xl">
             Ready to cross those projects off your list?
@@ -104,7 +105,7 @@ export function CtaBand() {
             {site.primaryCTA}
           </Link>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }

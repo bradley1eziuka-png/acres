@@ -8,6 +8,7 @@ import { FaqAccordion } from "./faq-accordion";
 import { StarRating } from "./star-rating";
 import { EstimateForm } from "./estimate-form";
 import { RichText } from "./rich-text";
+import { Reveal } from "./reveal";
 
 export function Hero() {
   return (
@@ -69,12 +70,12 @@ export function BenefitsStrip() {
     <section className="border-b border-border bg-background">
       <div className="mx-auto grid max-w-[1280px] grid-cols-2 gap-px px-5 lg:grid-cols-4 lg:px-8">
         {site.benefitsStrip.map((b) => (
-          <div key={b.label} className="flex items-center gap-3 px-2 py-6 lg:py-7">
+          <Reveal key={b.label} className="flex items-center gap-3 px-2 py-6 lg:py-7">
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-accent/12 text-accent">
               <Icon name={b.icon} className="h-5 w-5" />
             </span>
             <span className="text-sm font-semibold text-foreground">{b.label}</span>
-          </div>
+          </Reveal>
         ))}
       </div>
     </section>
@@ -85,7 +86,7 @@ export function ServicesSection() {
   return (
     <section className="bg-background py-20 lg:py-28">
       <div className="mx-auto max-w-[1280px] px-5 lg:px-8">
-        <div className="max-w-2xl">
+        <Reveal className="max-w-2xl">
           <SectionLabel>What We Do</SectionLabel>
           <h2 className="mt-3 text-3xl font-bold text-foreground sm:text-4xl lg:text-5xl">
             Handyman & Home Improvement Services in Escanaba
@@ -97,40 +98,41 @@ export function ServicesSection() {
           <p className="mt-3 text-muted-foreground sm:text-lg">
             <RichText text="The work ranges from [small remodels](/services/small-remodels-bathroom-remodeling) and [carpentry](/services/carpentry-woodworking) to [custom furniture and cabinetry](/services/custom-furniture-cabinetry), everyday [home repairs](/services/general-handyman-home-repairs), painting and yard work. You can request an estimate for one project or several, and Robert will go through them with you. No job is too small." />
           </p>
-        </div>
+        </Reveal>
 
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {site.services.map((s) => (
-            <Link
-              key={s.slug}
-              to="/services/$slug"
-              params={{ slug: s.slug }}
-              className="group flex flex-col overflow-hidden rounded-xl border border-border bg-card shadow-sm transition-all hover:shadow-md"
-            >
-              <div className="relative aspect-[4/3] overflow-hidden">
-                <img
-                  src={s.image}
-                  alt={s.imageAlt}
-                  loading="lazy"
-                  style={{ objectPosition: s.imagePosition }}
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-              </div>
-              <div className="flex flex-1 flex-col p-5">
-                <h3 className="text-lg font-bold text-foreground">{s.name}</h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
-                  {s.shortDescription}
-                </p>
-                <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-accent">
-                  Learn More
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                </span>
-              </div>
-            </Link>
+            <Reveal key={s.slug} className="h-full">
+              <Link
+                to="/services/$slug"
+                params={{ slug: s.slug }}
+                className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card shadow-sm transition-all hover:shadow-md"
+              >
+                <div className="relative aspect-[4/3] overflow-hidden">
+                  <img
+                    src={s.image}
+                    alt={s.imageAlt}
+                    loading="lazy"
+                    style={{ objectPosition: s.imagePosition }}
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <div className="flex flex-1 flex-col p-5">
+                  <h3 className="text-lg font-bold text-foreground">{s.name}</h3>
+                  <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
+                    {s.shortDescription}
+                  </p>
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-accent">
+                    Learn More
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                  </span>
+                </div>
+              </Link>
+            </Reveal>
           ))}
         </div>
 
-        <div className="mt-14 flex flex-col items-start gap-5 rounded-2xl bg-secondary p-7 sm:flex-row sm:items-center sm:justify-between lg:p-9">
+        <Reveal className="mt-14 flex flex-col items-start gap-5 rounded-2xl bg-secondary p-7 sm:flex-row sm:items-center sm:justify-between lg:p-9">
           <div>
             <h3 className="text-xl font-bold text-foreground sm:text-2xl">
               Don't see your project listed?
@@ -140,7 +142,7 @@ export function ServicesSection() {
           <BrandButton variant="amber" size="lg" asChild>
             <Link to="/contact">{site.primaryCTA}</Link>
           </BrandButton>
-        </div>
+        </Reveal>
       </div>
     </section>
   );
@@ -150,7 +152,7 @@ export function AboutSection() {
   return (
     <section className="bg-secondary py-20 lg:py-28">
       <div className="mx-auto grid max-w-[1280px] items-center gap-12 px-5 lg:grid-cols-2 lg:gap-16 lg:px-8">
-        <div className="relative order-2 lg:order-1">
+        <Reveal className="relative order-2 lg:order-1">
           <div className="overflow-hidden rounded-2xl shadow-lg">
             <img
               src={site.aboutImage}
@@ -161,8 +163,8 @@ export function AboutSection() {
               className="aspect-[4/3] w-full object-cover"
             />
           </div>
-        </div>
-        <div className="order-1 lg:order-2">
+        </Reveal>
+        <Reveal className="order-1 lg:order-2">
           <SectionLabel>{site.about.label}</SectionLabel>
           <h2 className="mt-3 text-3xl font-bold text-foreground sm:text-4xl lg:text-5xl">
             {site.about.heading}
@@ -188,7 +190,7 @@ export function AboutSection() {
               <Link to="/about">Meet Robert</Link>
             </BrandButton>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );
@@ -198,14 +200,14 @@ export function HowItWorksSection() {
   return (
     <section className="bg-background py-20 lg:py-28">
       <div className="mx-auto max-w-[1280px] px-5 lg:px-8">
-        <div className="max-w-2xl">
+        <Reveal className="max-w-2xl">
           <h2 className="text-3xl font-bold text-foreground sm:text-4xl lg:text-5xl">
             Getting Started Is Easy.
           </h2>
-        </div>
+        </Reveal>
         <div className="mt-12 grid gap-8 sm:grid-cols-3">
           {site.howItWorks.map((step, i) => (
-            <div key={step.step} className="relative">
+            <Reveal key={step.step} className="relative">
               {i < site.howItWorks.length - 1 && (
                 <div className="absolute left-0 top-7 hidden h-px w-full bg-border sm:block lg:left-[3.5rem] lg:w-[calc(100%-3.5rem)]" />
               )}
@@ -220,7 +222,7 @@ export function HowItWorksSection() {
                   </p>
                 </div>
               </div>
-            </div>
+            </Reveal>
           ))}
         </div>
       </div>
@@ -233,29 +235,29 @@ export function WhyChooseUs() {
     <section className="relative overflow-hidden bg-primary py-20 text-white lg:py-28">
       <div className="absolute inset-0 bg-gradient-to-br from-primary via-primary to-primary/85" />
       <div className="relative mx-auto max-w-[1280px] px-5 lg:px-8">
-        <div className="max-w-3xl">
+        <Reveal className="max-w-3xl">
           <h2 className="text-3xl font-bold text-white sm:text-4xl lg:text-5xl">
             Why Choose
             <br />
             40 Acres Handyman Services.
           </h2>
-        </div>
+        </Reveal>
         <div className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
           {site.whyChooseUs.map((b) => (
-            <div key={b.label}>
+            <Reveal key={b.label}>
               <span className="flex h-12 w-12 items-center justify-center rounded-lg bg-accent/15 text-accent">
                 <Icon name={b.icon} className="h-6 w-6" />
               </span>
               <h3 className="mt-4 text-lg font-bold text-white">{b.label}</h3>
               <p className="mt-2 text-sm leading-relaxed text-white/65">{b.description}</p>
-            </div>
+            </Reveal>
           ))}
         </div>
-        <div className="mt-14">
+        <Reveal className="mt-14">
           <BrandButton variant="amber" size="lg" asChild>
             <Link to="/contact">{site.primaryCTA}</Link>
           </BrandButton>
-        </div>
+        </Reveal>
       </div>
     </section>
   );
@@ -266,15 +268,16 @@ export function ReviewsSection() {
   return (
     <section className="bg-secondary py-20 lg:py-28">
       <div className="mx-auto max-w-[1280px] px-5 lg:px-8">
-        <div className="max-w-2xl">
+        <Reveal className="max-w-2xl">
           <SectionLabel>What Clients Say</SectionLabel>
           <h2 className="mt-3 text-3xl font-bold text-foreground sm:text-4xl lg:text-5xl">
             Reviews From Homeowners Like You.
           </h2>
-        </div>
+        </Reveal>
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {site.reviews.map((r, i) => (
-            <figure
+            <Reveal
+              as="figure"
               key={i}
               className="flex flex-col rounded-xl border border-border bg-card p-6 shadow-sm"
             >
@@ -291,7 +294,7 @@ export function ReviewsSection() {
                   {r.source && <p className="text-xs text-muted-foreground">{r.source}</p>}
                 </div>
               </figcaption>
-            </figure>
+            </Reveal>
           ))}
         </div>
       </div>
@@ -303,7 +306,7 @@ export function ServiceAreasSection() {
   return (
     <section className="bg-background py-20 lg:py-28">
       <div className="mx-auto max-w-[1280px] px-5 lg:px-8">
-        <div className="max-w-2xl">
+        <Reveal className="max-w-2xl">
           <SectionLabel>Where We Work</SectionLabel>
           <h2 className="mt-3 text-3xl font-bold text-foreground sm:text-4xl lg:text-5xl">
             {site.serviceAreaHeading}
@@ -312,10 +315,10 @@ export function ServiceAreasSection() {
           <p className="mt-3 text-muted-foreground sm:text-lg">
             <RichText text="See the full list of [service areas](/service-areas), or browse [handyman services in Escanaba](/services)." />
           </p>
-        </div>
+        </Reveal>
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {site.serviceAreas.map((a) => (
-            <div
+            <Reveal
               key={a.name}
               className="flex items-center gap-3 rounded-lg border border-border bg-card p-4"
             >
@@ -323,10 +326,10 @@ export function ServiceAreasSection() {
                 <MapPin className="h-5 w-5" />
               </span>
               <span className="font-medium text-foreground">{a.name}</span>
-            </div>
+            </Reveal>
           ))}
         </div>
-        <div className="mt-10 rounded-xl border border-accent/30 bg-accent/5 p-6 sm:flex sm:items-center sm:justify-between sm:gap-6">
+        <Reveal className="mt-10 rounded-xl border border-accent/30 bg-accent/5 p-6 sm:flex sm:items-center sm:justify-between sm:gap-6">
           <p className="text-foreground">
             Not sure whether you're in our service area?{" "}
             <span className="text-muted-foreground">
@@ -336,7 +339,7 @@ export function ServiceAreasSection() {
           <BrandButton variant="amber" className="mt-4 sm:mt-0" asChild>
             <Link to="/contact">Check Your Area</Link>
           </BrandButton>
-        </div>
+        </Reveal>
       </div>
     </section>
   );
@@ -345,7 +348,7 @@ export function ServiceAreasSection() {
 export function FaqSection() {
   return (
     <section className="bg-secondary py-20 lg:py-28">
-      <div className="mx-auto max-w-3xl px-5 lg:px-8">
+      <Reveal className="mx-auto max-w-3xl px-5 lg:px-8">
         <div className="text-center">
           <SectionLabel className="justify-center">Questions & Answers</SectionLabel>
           <h2 className="mt-3 text-3xl font-bold text-foreground sm:text-4xl">
@@ -355,7 +358,7 @@ export function FaqSection() {
         <div className="mt-10">
           <FaqAccordion faqs={site.faqs} />
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }
@@ -372,7 +375,7 @@ export function FinalCtaSection() {
         className="absolute inset-0 h-full w-full object-cover"
       />
       <div className="absolute inset-0 bg-primary/75" />
-      <div className="relative mx-auto max-w-2xl px-5 lg:px-8">
+      <Reveal className="relative mx-auto max-w-2xl px-5 lg:px-8">
         <h2 className="text-3xl font-extrabold leading-[1.08] text-white sm:text-4xl lg:text-5xl">
           Ready to Cross Those
           <br />
@@ -389,7 +392,7 @@ export function FinalCtaSection() {
             <a href={site.phoneHref}>Call {site.phone}</a>
           </BrandButton>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }

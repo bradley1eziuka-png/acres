@@ -4,6 +4,7 @@ import { site } from "@/config/site";
 import { localBusinessJsonLd, breadcrumbJsonLd, canonicalLinks, ogUrlMeta } from "@/lib/seo";
 import { PageShell, PageHero } from "@/components/brand/page-shell";
 import { SectionLabel } from "@/components/brand/section";
+import { Reveal } from "@/components/brand/reveal";
 import { RichText } from "@/components/brand/rich-text";
 
 export const Route = createFileRoute("/about")({
@@ -49,7 +50,7 @@ function AboutPage() {
       <section className="bg-background py-20 lg:py-28">
         <div className="mx-auto max-w-[1280px] px-5 lg:px-8">
           <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
-            <div className="overflow-hidden rounded-2xl shadow-lg">
+            <Reveal className="overflow-hidden rounded-2xl shadow-lg">
               <img
                 src={site.aboutImage}
                 alt={site.aboutImageAlt}
@@ -58,8 +59,8 @@ function AboutPage() {
                 loading="lazy"
                 className="aspect-[4/3] w-full object-cover"
               />
-            </div>
-            <div>
+            </Reveal>
+            <Reveal>
               <SectionLabel>{site.ownerName}</SectionLabel>
               <h2 className="mt-3 text-3xl font-bold text-foreground sm:text-4xl">
                 {site.about.pageHeading}
@@ -96,23 +97,25 @@ function AboutPage() {
                   {site.primaryCTA}
                 </Link>
               </div>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
 
       <section className="bg-primary py-20 text-white lg:py-28">
         <div className="mx-auto max-w-4xl px-5 text-center lg:px-8">
-          <SectionLabel className="justify-center">Why Choose Us</SectionLabel>
-          <h2 className="mt-3 text-3xl font-bold text-white sm:text-4xl">
-            Why homeowners and businesses choose {site.shortName}.
-          </h2>
+          <Reveal>
+            <SectionLabel className="justify-center">Why Choose Us</SectionLabel>
+            <h2 className="mt-3 text-3xl font-bold text-white sm:text-4xl">
+              Why homeowners and businesses choose {site.shortName}.
+            </h2>
+          </Reveal>
           <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
             {site.whyChooseUs.map((b) => (
-              <div key={b.label} className="text-left">
+              <Reveal key={b.label} className="text-left">
                 <h3 className="text-lg font-bold text-white">{b.label}</h3>
                 <p className="mt-2 text-sm text-white/65">{b.description}</p>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>

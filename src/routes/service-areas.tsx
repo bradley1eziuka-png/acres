@@ -4,6 +4,7 @@ import { site } from "@/config/site";
 import { localBusinessJsonLd, breadcrumbJsonLd, canonicalLinks, ogUrlMeta } from "@/lib/seo";
 import { PageShell, PageHero } from "@/components/brand/page-shell";
 import { SectionLabel } from "@/components/brand/section";
+import { Reveal } from "@/components/brand/reveal";
 import { RichText } from "@/components/brand/rich-text";
 
 export const Route = createFileRoute("/service-areas")({
@@ -48,7 +49,7 @@ function ServiceAreasPage() {
 
       <section className="bg-background py-20 lg:py-28">
         <div className="mx-auto max-w-[1280px] px-5 lg:px-8">
-          <div className="mb-10 max-w-3xl">
+          <Reveal className="mb-10 max-w-3xl">
             <h2 className="text-2xl font-bold text-foreground sm:text-3xl">
               Based in Escanaba, serving nearby communities
             </h2>
@@ -61,10 +62,10 @@ function ServiceAreasPage() {
               Availability depends on your project and location, so contact Robert to confirm before
               you plan around a date.
             </p>
-          </div>
+          </Reveal>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {site.serviceAreas.map((a) => (
-              <div
+              <Reveal
                 key={a.name}
                 className="flex items-center gap-3 rounded-xl border border-border bg-card p-5 shadow-sm"
               >
@@ -72,20 +73,20 @@ function ServiceAreasPage() {
                   <MapPin className="h-5 w-5" />
                 </span>
                 <span className="font-semibold text-foreground">{a.name}</span>
-              </div>
+              </Reveal>
             ))}
           </div>
 
-          <div className="mt-12 max-w-3xl">
+          <Reveal className="mt-12 max-w-3xl">
             <h2 className="text-2xl font-bold text-foreground sm:text-3xl">
               Services available across the area
             </h2>
             <p className="mt-4 text-muted-foreground sm:text-lg">
               <RichText text="Popular requests include [small remodels](/services/small-remodels-bathroom-remodeling), [carpentry and woodworking](/services/carpentry-woodworking), [custom furniture and cabinetry](/services/custom-furniture-cabinetry) and [general handyman and home repairs](/services/general-handyman-home-repairs). You can also ask about [painting](/services/painting) and [yard work and junk removal](/services/yard-work-junk-removal), or see [examples of Robert's work](/work)." />
             </p>
-          </div>
+          </Reveal>
 
-          <div className="mt-12 rounded-2xl bg-secondary p-8 text-center lg:p-12">
+          <Reveal className="mt-12 rounded-2xl bg-secondary p-8 text-center lg:p-12">
             <SectionLabel className="justify-center">Not sure?</SectionLabel>
             <h2 className="mt-3 text-2xl font-bold text-foreground sm:text-3xl">
               Unsure whether you're in our service area?
@@ -108,7 +109,7 @@ function ServiceAreasPage() {
                 Call {site.phone}
               </a>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
     </PageShell>
