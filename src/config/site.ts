@@ -1101,7 +1101,7 @@ export const site = {
 
   // ---- SEO / indexing ----
   // Keep false until a real production domain is connected and launch is approved.
-  allowIndexing: false,
+  allowIndexing: true,
 } as const;
 
 export type SiteConfig = typeof site;
