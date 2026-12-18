@@ -22,3 +22,33 @@ Internal document (not served by the site). Business facts live in `src/config/s
 - npm is the package manager (`package-lock.json` generated). The template's `bun.lock` was removed from the project (Vercel would otherwise pick bun); a copy is at `../_backups/bun.lock.original`. `bunfig.toml` is inert under npm.
 - `package.json` `overrides` (rolldown 1.2.1) kept as-is.
 - `robots.txt`/`sitemap.xml` route files were renamed to `robots[.]txt.tsx` / `sitemap[.]xml.tsx` (template routed them at `/robots/txt` and `/sitemap/xml`); `public/robots.txt` (which allowed all crawlers) was deleted so the dynamic route controls indexing.
+
+## SEO/content optimization pass (Dec 2026)
+- **Licensing review needed before indexing:** the *Small Remodels* service page (and its card/FAQ text mentioning bathroom updates) describes remodeling scope. Copy was kept conservative (small projects, regulated trades may need another professional) but Michigan licensing for residential remodeling/maintenance-and-alteration work should be confirmed. Plumbing/electrical remain unpublished (`pendingServices`).
+- **Unverified photo ownership:** shed, porch framing and privacy fence photos are presented as examples without "built by" claims; confirm they are Robert's work.
+- FAQ answers are now in the server-rendered HTML (Radix accordion `forceMount` + CSS collapse). FAQPage JSON-LD already existed on the home and service pages and was left as is (no rich results expected for a handyman business).
+- Reviews remain hidden (no verified reviews). Collect real Google reviews, then enable `features.showReviews`.
+- `allowIndexing` is still `false`. Privacy policy still needs owner/legal approval.
+
+## Claims audit (needs Robert's confirmation before indexing)
+All items below were supplied by the client; none have been independently verified. No guarantee terms, insurance details, discount percentages, licenses or credentials appear anywhere on the site.
+
+| Claim | Where it appears | Status / what to confirm |
+|---|---|---|
+| Insured | hero, benefits strip, Why Choose Us, form footer, FAQs, remodel/general pages | Client-reported. Confirm coverage covers commercial work too, and whether Robert can/should provide proof of insurance on request (the site does NOT promise this). |
+| Workmanship guaranteed | hero, benefits strip, Why Choose Us, service pages, About | Client-reported. No terms are stated. Confirm what the guarantee covers and for how long before adding any terms. |
+| Senior citizen and veteran discounts | FAQs, About, Why Choose Us, general page | Client-reported. No percentages stated. Confirm eligibility/amounts. |
+| Hours Mon-Fri 8-5, Sat 8-12, Sunday closed | Contact page and LocalBusiness JSON-LD (Sunday omitted from JSON-LD) | Sunday "closed" is still pending confirmation. Hours are published in structured data. |
+| 20 years of home repair experience; 3 homes remodeled; 25-year water/wastewater career | hero, About, service pages | Client-reported. Copy never says the business has operated for 20/25 years. |
+| Residential and commercial customers | hero, FAQs, service pages | Client-reported. Confirm what commercial work he takes on. |
+| Veteran-owned | everywhere | Client-reported. |
+
+## Remodeling / licensing review (flagged, not resolved)
+- The service is still named "Small Remodels & Bathroom Remodeling" (card, nav, footer, form dropdown, URL slug). The name itself implies bathroom remodeling, which is licensing-sensitive. Decide with Robert whether to rename; the page body is already conservative (small projects, regulated trades may need another professional).
+- Page statements that Robert has not confirmed: "Major additions and whole-home overhauls are not what this service is about", and the FAQ line that he "will discuss what he can handle" for plumbing/electrical (this leaves open that he might do regulated work). Confirm his actual scope and qualifications.
+- Michigan may require a residential builder or maintenance-and-alteration contractor license (LARA) for residential remodeling/repair work above a dollar threshold. This was NOT verified. It could affect remodeling, carpentry, and general repair pages, not only the remodel page. Verify with LARA or an attorney before indexing.
+- Plumbing, drain cleaning and switch/outlet replacement remain unpublished (`pendingServices`).
+
+## Indexing / previews
+- `allowIndexing` is false. The server entry (`src/server.ts` + `src/lib/request-policy.ts`) sends `X-Robots-Tag: noindex, nofollow` on every non-production host and serves `Disallow: /` robots.txt there, regardless of `allowIndexing`. To launch: set `allowIndexing: true` only; previews stay protected.
+- Case and trailing-slash variants of known pages 308-redirect to the lowercase canonical path (query string preserved).

@@ -45,7 +45,7 @@ export function Wordmark({
           isLight ? "text-white" : "text-foreground",
         )}
       >
-        <span className="text-lg lg:text-xl">{site.logoText}</span>
+        <span className="text-lg lg:text-xl">{site.logoText}</span>{" "}
         {site.logoSuffix ? (
           <span className="mt-1 text-[11px] font-bold uppercase tracking-[0.12em] text-accent lg:text-xs">
             {site.logoSuffix}

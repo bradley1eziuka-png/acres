@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Phone, Mail, MapPin, Clock } from "lucide-react";
 import { site } from "@/config/site";
-import { localBusinessJsonLd, canonicalLinks, ogUrlMeta } from "@/lib/seo";
+import { localBusinessJsonLd, breadcrumbJsonLd, canonicalLinks, ogUrlMeta } from "@/lib/seo";
 import { PageShell, PageHero } from "@/components/brand/page-shell";
 import { EstimateForm } from "@/components/brand/estimate-form";
 import { SectionLabel } from "@/components/brand/section";
@@ -11,23 +11,25 @@ export const Route = createFileRoute("/contact")({
     links: canonicalLinks("/contact"),
     meta: [
       ...ogUrlMeta("/contact"),
-      { title: `Request an Estimate in ${site.city}, ${site.state} | ${site.shortName}` },
-      {
-        name: "description",
-        content: `Request an estimate from ${site.businessName} in ${site.city}, ${site.state}. Call ${site.phone} or send your project details and Robert will get in touch.`,
-      },
-      {
-        property: "og:title",
-        content: `Request an Estimate in ${site.city}, ${site.state} | ${site.shortName}`,
-      },
-      {
-        property: "og:description",
-        content: `Request an estimate from ${site.businessName} in ${site.city}, ${site.state}.`,
-      },
+      { title: site.seo.contact.title },
+      { name: "description", content: site.seo.contact.description },
+      { property: "og:title", content: site.seo.contact.title },
+      { property: "og:description", content: site.seo.contact.description },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: site.url ? "summary_large_image" : "summary" },
     ],
-    scripts: [{ type: "application/ld+json", children: JSON.stringify(localBusinessJsonLd()) }],
+    scripts: [
+      { type: "application/ld+json", children: JSON.stringify(localBusinessJsonLd()) },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Contact", path: "/contact" },
+          ]),
+        ),
+      },
+    ],
   }),
   component: ContactPage,
 });
@@ -37,7 +39,7 @@ function ContactPage() {
     <PageShell>
       <PageHero
         label="Get in touch"
-        title="Request an Estimate."
+        title="Request a Handyman Estimate in Escanaba, MI"
         subtitle={`Tell us what you need help with, and Robert will get in touch to discuss your project. ${site.businessName} serves ${site.city} and surrounding Upper Peninsula communities.`}
         image={site.ctaImage}
         imageAlt={site.ctaImageAlt}

@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { cloneElement, isValidElement, useId, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -105,7 +105,7 @@ export function EstimateForm({ compact = false }: { compact?: boolean }) {
       <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-accent">
         Request an Estimate
       </span>
-      <h3 className="mt-1 text-2xl font-bold text-foreground">Get An Estimate</h3>
+      <h2 className="mt-1 text-2xl font-bold text-foreground">Get An Estimate</h2>
       <p className="mt-1.5 text-sm text-muted-foreground">
         Tell us what you need help with, and we'll get in touch to discuss your project.
       </p>
@@ -216,13 +216,18 @@ function Field({
   error?: string | undefined;
   children: React.ReactNode;
 }) {
+  // Associate each label with its control (accessibility: label/select-name).
+  const id = useId();
+  const control = isValidElement<{ id?: string }>(children)
+    ? cloneElement(children, { id })
+    : children;
   return (
     <div>
-      <label className="mb-1.5 block text-sm font-medium text-foreground">
+      <label htmlFor={id} className="mb-1.5 block text-sm font-medium text-foreground">
         {label}
         {required && <span className="ml-0.5 text-accent">*</span>}
       </label>
-      {children}
+      {control}
       {error && <p className="mt-1 text-xs font-medium text-destructive">{error}</p>}
     </div>
   );

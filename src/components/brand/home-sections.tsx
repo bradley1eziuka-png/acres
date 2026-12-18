@@ -7,6 +7,7 @@ import { BrandButton } from "./buttons";
 import { FaqAccordion } from "./faq-accordion";
 import { StarRating } from "./star-rating";
 import { EstimateForm } from "./estimate-form";
+import { RichText } from "./rich-text";
 
 export function Hero() {
   return (
@@ -87,13 +88,14 @@ export function ServicesSection() {
         <div className="max-w-2xl">
           <SectionLabel>What We Do</SectionLabel>
           <h2 className="mt-3 text-3xl font-bold text-foreground sm:text-4xl lg:text-5xl">
-            Your Home Repairs,
-            <br />
-            Taken Care Of.
+            Handyman & Home Improvement Services in Escanaba
           </h2>
           <p className="mt-4 text-muted-foreground sm:text-lg">
-            From small remodels and custom carpentry to everyday repairs, Robert and the team at{" "}
-            {site.businessName} help residential and commercial customers get projects done right.
+            Robert Pearson helps homeowners and commercial customers in Escanaba and across the
+            Upper Peninsula, from a single small repair to a longer list of projects.
+          </p>
+          <p className="mt-3 text-muted-foreground sm:text-lg">
+            <RichText text="The work ranges from [small remodels](/services/small-remodels-bathroom-remodeling) and [carpentry](/services/carpentry-woodworking) to [custom furniture and cabinetry](/services/custom-furniture-cabinetry), everyday [home repairs](/services/general-handyman-home-repairs), painting and yard work. You can request an estimate for one project or several, and Robert will go through them with you. No job is too small." />
           </p>
         </div>
 
@@ -168,6 +170,9 @@ export function AboutSection() {
           <p className="mt-5 text-muted-foreground sm:text-lg">{site.about.paragraphs[0]}</p>
           <p className="mt-4 text-muted-foreground sm:text-lg">{site.about.paragraphs[1]}</p>
           <p className="mt-4 text-muted-foreground sm:text-lg">{site.about.paragraphs[2]}</p>
+          <p className="mt-4 text-lg font-bold text-foreground">
+            {site.about.closing} {site.about.slogan}
+          </p>
           <ul className="mt-6 space-y-3">
             {site.about.highlights.map((item) => (
               <li key={item} className="flex items-center gap-2.5 text-foreground">
@@ -304,6 +309,9 @@ export function ServiceAreasSection() {
             {site.serviceAreaHeading}
           </h2>
           <p className="mt-4 text-muted-foreground sm:text-lg">{site.serviceAreaDescription}</p>
+          <p className="mt-3 text-muted-foreground sm:text-lg">
+            <RichText text="See the full list of [service areas](/service-areas), or browse [handyman services in Escanaba](/services)." />
+          </p>
         </div>
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {site.serviceAreas.map((a) => (

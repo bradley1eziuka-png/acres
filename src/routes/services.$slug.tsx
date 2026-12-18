@@ -1,10 +1,11 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowRight, Check, Phone, ArrowLeft } from "lucide-react";
 import { site } from "@/config/site";
-import { serviceJsonLd, faqJsonLd, canonicalLinks, ogUrlMeta } from "@/lib/seo";
+import { serviceJsonLd, faqJsonLd, breadcrumbJsonLd, canonicalLinks, ogUrlMeta } from "@/lib/seo";
 import { PageShell } from "@/components/brand/page-shell";
 import { FaqAccordion } from "@/components/brand/faq-accordion";
 import { SectionLabel } from "@/components/brand/section";
+import { RichText } from "@/components/brand/rich-text";
 
 export const Route = createFileRoute("/services/$slug")({
   loader: ({ params }) => {
@@ -15,13 +16,14 @@ export const Route = createFileRoute("/services/$slug")({
     const name = service?.name ?? "Service";
     const description = service?.metaDescription ?? site.description;
     const slug = service?.slug ?? params.slug;
+    const title = service?.seoTitle ?? `${name} | ${site.shortName}`;
     return {
       links: canonicalLinks(`/services/${slug}`),
       meta: [
         ...ogUrlMeta(`/services/${slug}`),
-        { title: `${name} | ${site.shortName}` },
+        { title },
         { name: "description", content: description },
-        { property: "og:title", content: `${name} | ${site.shortName}` },
+        { property: "og:title", content: title },
         { property: "og:description", content: description },
         { property: "og:type", content: "website" },
         { name: "twitter:card", content: site.url ? "summary_large_image" : "summary" },
@@ -34,6 +36,16 @@ export const Route = createFileRoute("/services/$slug")({
           ),
         },
         { type: "application/ld+json", children: JSON.stringify(faqJsonLd(service?.faqs ?? [])) },
+        {
+          type: "application/ld+json",
+          children: JSON.stringify(
+            breadcrumbJsonLd([
+              { name: "Home", path: "/" },
+              { name: "Services", path: "/services" },
+              { name, path: `/services/${slug}` },
+            ]),
+          ),
+        },
       ],
     };
   },
@@ -45,7 +57,9 @@ function ServiceDetailPage() {
   const service = site.services.find((s) => s.slug === slug);
   if (!service) return null;
 
-  const related = site.services.filter((s) => s.slug !== service.slug).slice(0, 4);
+  const related = service.relatedSlugs
+    .map((slug) => site.services.find((s) => s.slug === slug))
+    .filter((s): s is NonNullable<typeof s> => Boolean(s));
 
   return (
     <PageShell>
@@ -75,7 +89,7 @@ function ServiceDetailPage() {
             What We Do
           </span>
           <h1 className="mt-2 max-w-3xl text-4xl font-extrabold leading-[1.05] text-white sm:text-5xl lg:text-6xl">
-            {service.name}
+            {service.h1}
           </h1>
         </div>
       </section>
@@ -132,6 +146,18 @@ function ServiceDetailPage() {
                   <Phone className="h-4 w-4" /> {site.phone}
                 </a>
               </div>
+              <div className="mt-12 space-y-10">
+                {service.sections.map((sec) => (
+                  <div key={sec.heading}>
+                    <h2 className="text-xl font-bold text-foreground sm:text-2xl">{sec.heading}</h2>
+                    {sec.paragraphs.map((para) => (
+                      <p key={para} className="mt-3 text-muted-foreground sm:text-lg">
+                        <RichText text={para} />
+                      </p>
+                    ))}
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>
@@ -173,13 +199,100 @@ function ServiceDetailPage() {
               </ul>
             </div>
           </div>
+
+          <div className="mt-14 rounded-2xl border border-border bg-card p-7 lg:p-10">
+            <div className="grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-center">
+              <div>
+                <h2 className="text-2xl font-bold text-foreground sm:text-3xl">
+                  What to include in your estimate request
+                </h2>
+                <p className="mt-3 text-muted-foreground">
+                  A few details help Robert understand your project and give you a useful estimate.
+                </p>
+                <ul className="mt-5 space-y-3">
+                  {service.estimateTips.map((t) => (
+                    <li key={t} className="flex items-start gap-3 text-foreground">
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent/15 text-accent">
+                        <Check className="h-3 w-3" />
+                      </span>
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="flex flex-col gap-3">
+                <Link
+                  to="/contact"
+                  className="inline-flex h-11 items-center justify-center rounded-md bg-accent px-7 text-sm font-bold text-accent-foreground shadow-sm transition-all hover:brightness-95"
+                >
+                  {site.primaryCTA}
+                </Link>
+                <a
+                  href={site.phoneHref}
+                  className="inline-flex h-11 items-center justify-center gap-2 rounded-md border border-border bg-background px-6 text-sm font-semibold text-foreground transition-colors hover:bg-secondary"
+                >
+                  <Phone className="h-4 w-4" /> Call {site.phone}
+                </a>
+                <p className="text-sm text-muted-foreground">
+                  Serving {site.city} and nearby communities including Gladstone, Rapid River,
+                  Manistique, Iron Mountain, Kingsford and Marquette. See all{" "}
+                  <Link
+                    to="/service-areas"
+                    className="font-medium text-foreground underline decoration-accent decoration-2 underline-offset-4 hover:text-accent"
+                  >
+                    service areas
+                  </Link>
+                  .
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section className="bg-background py-16 lg:py-24">
+      {service.examples && service.examples.length > 0 && (
+        <section className="bg-background py-16 lg:py-24">
+          <div className="mx-auto max-w-[1280px] px-5 lg:px-8">
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <h2 className="text-2xl font-bold text-foreground sm:text-3xl">
+                Examples from Robert&apos;s work
+              </h2>
+              <Link
+                to="/work"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent"
+              >
+                See more projects in Our Work <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+            <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {service.examples.map((ex) => (
+                <figure
+                  key={ex.src}
+                  className="overflow-hidden rounded-xl border border-border bg-card shadow-sm"
+                >
+                  <img
+                    src={ex.src}
+                    alt={ex.alt}
+                    loading="lazy"
+                    className="aspect-[4/3] w-full object-cover"
+                  />
+                  <figcaption className="p-5">
+                    <h3 className="text-base font-bold text-foreground">{ex.title}</h3>
+                    <p className="mt-1 text-sm text-muted-foreground">{ex.text}</p>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <section
+        className={`${service.examples?.length ? "bg-secondary" : "bg-background"} py-16 lg:py-24`}
+      >
         <div className="mx-auto max-w-3xl px-5 lg:px-8">
           <h2 className="text-2xl font-bold text-foreground sm:text-3xl">
-            {service.name} — frequently asked questions.
+            {service.name}: frequently asked questions
           </h2>
           <div className="mt-8">
             <FaqAccordion faqs={service.faqs} />
@@ -187,7 +300,9 @@ function ServiceDetailPage() {
         </div>
       </section>
 
-      <section className="bg-secondary py-16 lg:py-24">
+      <section
+        className={`${service.examples?.length ? "bg-background" : "bg-secondary"} py-16 lg:py-24`}
+      >
         <div className="mx-auto max-w-[1280px] px-5 lg:px-8">
           <div className="flex items-center justify-between">
             <h2 className="text-2xl font-bold text-foreground sm:text-3xl">Related Services</h2>

@@ -1,32 +1,35 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Check } from "lucide-react";
 import { site } from "@/config/site";
-import { localBusinessJsonLd, canonicalLinks, ogUrlMeta } from "@/lib/seo";
+import { localBusinessJsonLd, breadcrumbJsonLd, canonicalLinks, ogUrlMeta } from "@/lib/seo";
 import { PageShell, PageHero } from "@/components/brand/page-shell";
 import { SectionLabel } from "@/components/brand/section";
+import { RichText } from "@/components/brand/rich-text";
 
 export const Route = createFileRoute("/services/")({
   head: () => ({
     links: canonicalLinks("/services"),
     meta: [
       ...ogUrlMeta("/services"),
-      { title: `Handyman, Carpentry & Remodeling Services | ${site.shortName}` },
-      {
-        name: "description",
-        content: `Explore services from ${site.businessName} in ${site.city}, ${site.state}: small remodels, carpentry and woodworking, custom furniture and cabinetry, home repairs, painting, and yard work.`,
-      },
-      {
-        property: "og:title",
-        content: `Handyman, Carpentry & Remodeling Services | ${site.shortName}`,
-      },
-      {
-        property: "og:description",
-        content: `Explore services from ${site.businessName} in ${site.city}, ${site.state}.`,
-      },
+      { title: site.seo.services.title },
+      { name: "description", content: site.seo.services.description },
+      { property: "og:title", content: site.seo.services.title },
+      { property: "og:description", content: site.seo.services.description },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: site.url ? "summary_large_image" : "summary" },
     ],
-    scripts: [{ type: "application/ld+json", children: JSON.stringify(localBusinessJsonLd()) }],
+    scripts: [
+      { type: "application/ld+json", children: JSON.stringify(localBusinessJsonLd()) },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Services", path: "/services" },
+          ]),
+        ),
+      },
+    ],
   }),
   component: ServicesPage,
 });
@@ -36,8 +39,8 @@ function ServicesPage() {
     <PageShell>
       <PageHero
         label="What We Do"
-        title="Handyman, Carpentry & Remodeling Services"
-        subtitle={`From small remodels and custom woodworking to everyday repairs, ${site.businessName} serves residential and commercial customers in ${site.city} and beyond.`}
+        title="Handyman & Home Improvement Services in Escanaba, MI"
+        subtitle={`From small remodels and custom woodworking to everyday repairs, ${site.businessName} serves residential and commercial customers in ${site.city} and surrounding Upper Peninsula communities.`}
         image={site.heroImage}
         imageAlt={site.heroImageAlt}
         breadcrumb={[{ name: "Services" }]}
@@ -45,6 +48,14 @@ function ServicesPage() {
 
       <section className="bg-background py-20 lg:py-28">
         <div className="mx-auto max-w-[1280px] px-5 lg:px-8">
+          <div className="mb-12 max-w-3xl">
+            <p className="text-muted-foreground sm:text-lg">
+              <RichText text="Robert Pearson is a veteran-owned, insured handyman with 20 years of home repair experience. His focus is [small remodels](/services/small-remodels-bathroom-remodeling), [carpentry and woodworking](/services/carpentry-woodworking), and [custom furniture and cabinetry](/services/custom-furniture-cabinetry), along with [general home repairs](/services/general-handyman-home-repairs), [painting](/services/painting), and [yard work and junk removal](/services/yard-work-junk-removal)." />
+            </p>
+            <p className="mt-3 text-muted-foreground sm:text-lg">
+              <RichText text="Choose a service below to learn more, or send one request that covers several projects. See examples of his work in [Our Work](/work) or check the [communities he serves](/service-areas). No job is too small." />
+            </p>
+          </div>
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {site.services.map((s) => (
               <Link

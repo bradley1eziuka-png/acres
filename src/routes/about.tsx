@@ -1,26 +1,35 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Check } from "lucide-react";
 import { site } from "@/config/site";
-import { localBusinessJsonLd, canonicalLinks, ogUrlMeta } from "@/lib/seo";
+import { localBusinessJsonLd, breadcrumbJsonLd, canonicalLinks, ogUrlMeta } from "@/lib/seo";
 import { PageShell, PageHero } from "@/components/brand/page-shell";
 import { SectionLabel } from "@/components/brand/section";
-
-const aboutTitle = `About Us | Veteran-Owned Handyman in ${site.city}, ${site.state} | ${site.shortName}`;
-const aboutDescription = `Meet Robert Pearson, veteran owner of ${site.businessName} in ${site.city}, ${site.state}. 20 years of home repair experience, quality craftsmanship, and workmanship he stands behind.`;
+import { RichText } from "@/components/brand/rich-text";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
     links: canonicalLinks("/about"),
     meta: [
       ...ogUrlMeta("/about"),
-      { title: aboutTitle },
-      { name: "description", content: aboutDescription },
-      { property: "og:title", content: aboutTitle },
-      { property: "og:description", content: aboutDescription },
+      { title: site.seo.about.title },
+      { name: "description", content: site.seo.about.description },
+      { property: "og:title", content: site.seo.about.title },
+      { property: "og:description", content: site.seo.about.description },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: site.url ? "summary_large_image" : "summary" },
     ],
-    scripts: [{ type: "application/ld+json", children: JSON.stringify(localBusinessJsonLd()) }],
+    scripts: [
+      { type: "application/ld+json", children: JSON.stringify(localBusinessJsonLd()) },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "About Us", path: "/about" },
+          ]),
+        ),
+      },
+    ],
   }),
   component: AboutPage,
 });
@@ -30,7 +39,7 @@ function AboutPage() {
     <PageShell>
       <PageHero
         label={site.about.label}
-        title={site.about.heading}
+        title={site.about.pageTitle}
         subtitle={site.about.pageSubtitle}
         image={site.ctaImage}
         imageAlt={site.ctaImageAlt}
@@ -63,7 +72,12 @@ function AboutPage() {
                   {p}
                 </p>
               ))}
-              <p className="mt-4 text-lg font-bold text-foreground">{site.about.closing}</p>
+              <p className="mt-4 text-lg font-bold text-foreground">
+                {site.about.closing} {site.about.slogan}
+              </p>
+              <p className="mt-4 text-muted-foreground sm:text-lg">
+                <RichText text={site.about.explore} />
+              </p>
               <ul className="mt-6 space-y-3">
                 {site.about.highlights.map((item) => (
                   <li key={item} className="flex items-center gap-2.5 text-foreground">
