@@ -124,6 +124,14 @@ export function Footer() {
             <Link to="/privacy" className="transition-colors hover:text-accent">
               Privacy Policy
             </Link>
+            <a
+              href="https://getarclo.com"
+              target="_blank"
+              rel="noopener"
+              className="transition-colors hover:text-accent"
+            >
+              Website by Arclo
+            </a>
           </div>
         </div>
       </div>
